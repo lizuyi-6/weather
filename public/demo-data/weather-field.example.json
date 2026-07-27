@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "0.1.0-example",
+  "datasetType": "gridded-weather-field",
+  "datasetId": "synthetic-weather-field-example",
+  "title": "Synthetic Weather Field Fixture",
+  "description": "A two-by-two invented weather grid for Provider and visualization tests, not a forecast or observation.",
+  "source": {
+    "mode": "synthetic",
+    "name": "hand-authored-demo-fixture",
+    "upstream": null,
+    "isRealWorldData": false,
+    "statement": "Grid positions and all atmospheric values are invented and are not derived from a model or station."
+  },
+  "license": {
+    "id": "NOASSERTION",
+    "name": "No license asserted by this fixture",
+    "url": null,
+    "statement": "No external source is claimed; use and redistribution follow the repository's own policy."
+  },
+  "crs": {
+    "id": "OGC:CRS84",
+    "coordinateOrder": [
+      "longitude",
+      "latitude"
+    ],
+    "heightReference": "local-synthetic-zero",
+    "statement": "Coordinates are arbitrary demo coordinates and assert no real-world location."
+  },
+  "generatedAt": "2026-01-01T00:00:05Z",
+  "observedAt": "2026-01-01T00:00:00Z",
+  "freshness": {
+    "isLive": false,
+    "status": "fixed-synthetic-snapshot",
+    "referenceTime": "2026-01-01T00:00:00Z",
+    "updateIntervalSeconds": null,
+    "maxAgeSeconds": null,
+    "statement": "The observation time is part of a static fixture, not a current weather claim."
+  },
+  "accuracy": {
+    "classification": "illustrative-only",
+    "horizontalMeters": null,
+    "verticalMeters": null,
+    "valueUncertainty": null,
+    "statement": "No spatial or meteorological accuracy is claimed; grid spacing is not accuracy."
+  },
+  "bounds": {
+    "crs": "OGC:CRS84",
+    "west": 0.002,
+    "south": 0.002,
+    "east": 0.008,
+    "north": 0.008,
+    "minimumHeight": 10,
+    "maximumHeight": 10,
+    "horizontalUnit": "degree",
+    "heightUnit": "m"
+  },
+  "units": {
+    "longitude": "degree",
+    "latitude": "degree",
+    "height": "m",
+    "airTemperature": "Cel",
+    "eastwardWind": "m/s",
+    "northwardWind": "m/s",
+    "surfacePressure": "hPa"
+  },
+  "provider": {
+    "kind": "weather-field",
+    "adapter": "synthetic-inline-grid",
+    "resourceId": "synthetic-weather-field-example",
+    "delivery": "snapshot"
+  },
+  "grid": {
+    "layout": "regular-longitude-latitude",
+    "sampleOrder": "row-major-south-to-north-west-to-east",
+    "columns": 2,
+    "rows": 2,
+    "origin": {
+      "longitude": 0.002,
+      "latitude": 0.002,
+      "height": 10
+    },
+    "spacing": {
+      "longitudeDegrees": 0.006,
+      "latitudeDegrees": 0.006
+    }
+  },
+  "variables": [
+    {
+      "name": "airTemperature",
+      "unit": "Cel",
+      "valueType": "number"
+    },
+    {
+      "name": "eastwardWind",
+      "unit": "m/s",
+      "valueType": "number"
+    },
+    {
+      "name": "northwardWind",
+      "unit": "m/s",
+      "valueType": "number"
+    },
+    {
+      "name": "surfacePressure",
+      "unit": "hPa",
+      "valueType": "number"
+    }
+  ],
+  "samples": [
+    {
+      "longitude": 0.002,
+      "latitude": 0.002,
+      "height": 10,
+      "airTemperature": 20.0,
+      "eastwardWind": 1.5,
+      "northwardWind": 0.5,
+      "surfacePressure": 1012.0
+    },
+    {
+      "longitude": 0.008,
+      "latitude": 0.002,
+      "height": 10,
+      "airTemperature": 20.4,
+      "eastwardWind": 1.8,
+      "northwardWind": 0.4,
+      "surfacePressure": 1011.8
+    },
+    {
+      "longitude": 0.002,
+      "latitude": 0.008,
+      "height": 10,
+      "airTemperature": 19.7,
+      "eastwardWind": 1.2,
+      "northwardWind": 0.8,
+      "surfacePressure": 1012.2
+    },
+    {
+      "longitude": 0.008,
+      "latitude": 0.008,
+      "height": 10,
+      "airTemperature": 20.1,
+      "eastwardWind": 1.6,
+      "northwardWind": 0.7,
+      "surfacePressure": 1012.0
+    }
+  ]
+}

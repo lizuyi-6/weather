@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "0.1.0-example",
+  "datasetType": "spatial-telemetry-snapshot",
+  "datasetId": "synthetic-telemetry-example",
+  "title": "Synthetic Telemetry Fixture",
+  "description": "Two invented aggregate observations for Provider and rendering tests; no physical sensors exist.",
+  "source": {
+    "mode": "synthetic",
+    "name": "hand-authored-demo-fixture",
+    "upstream": null,
+    "isRealWorldData": false,
+    "statement": "Identifiers, positions, timestamps, and measurement values are all invented."
+  },
+  "license": {
+    "id": "NOASSERTION",
+    "name": "No license asserted by this fixture",
+    "url": null,
+    "statement": "No external source is claimed; use and redistribution follow the repository's own policy."
+  },
+  "crs": {
+    "id": "OGC:CRS84",
+    "coordinateOrder": [
+      "longitude",
+      "latitude"
+    ],
+    "heightReference": "local-synthetic-zero",
+    "statement": "Coordinates are arbitrary demo coordinates and assert no real-world location."
+  },
+  "generatedAt": "2026-01-01T00:00:05Z",
+  "observedAt": "2026-01-01T00:00:00Z",
+  "freshness": {
+    "isLive": false,
+    "status": "fixed-synthetic-snapshot",
+    "referenceTime": "2026-01-01T00:00:00Z",
+    "updateIntervalSeconds": null,
+    "maxAgeSeconds": null,
+    "statement": "The observation time is part of a static fixture, not a claim of current data."
+  },
+  "accuracy": {
+    "classification": "illustrative-only",
+    "horizontalMeters": null,
+    "verticalMeters": null,
+    "measurementUncertainty": null,
+    "statement": "No positional or measurement accuracy is claimed for invented samples."
+  },
+  "bounds": {
+    "crs": "OGC:CRS84",
+    "west": 0.003,
+    "south": 0.004,
+    "east": 0.007,
+    "north": 0.007,
+    "minimumHeight": 8,
+    "maximumHeight": 12,
+    "horizontalUnit": "degree",
+    "heightUnit": "m"
+  },
+  "units": {
+    "longitude": "degree",
+    "latitude": "degree",
+    "height": "m",
+    "vehicleCount": "1",
+    "meanSpeed": "m/s",
+    "aggregationWindow": "s"
+  },
+  "provider": {
+    "kind": "telemetry",
+    "adapter": "synthetic-inline",
+    "resourceId": "synthetic-telemetry-example",
+    "delivery": "snapshot"
+  },
+  "records": [
+    {
+      "entityId": "synthetic-segment-001",
+      "entityType": "aggregate-mobility-observation",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "position": {
+        "longitude": 0.003,
+        "latitude": 0.004,
+        "height": 12
+      },
+      "measurements": {
+        "vehicleCount": {
+          "value": 12,
+          "unit": "1",
+          "aggregationWindowSeconds": 60
+        },
+        "meanSpeed": {
+          "value": 8.5,
+          "unit": "m/s",
+          "aggregationWindowSeconds": 60
+        }
+      }
+    },
+    {
+      "entityId": "synthetic-segment-002",
+      "entityType": "aggregate-mobility-observation",
+      "observedAt": "2026-01-01T00:00:00Z",
+      "position": {
+        "longitude": 0.007,
+        "latitude": 0.007,
+        "height": 8
+      },
+      "measurements": {
+        "vehicleCount": {
+          "value": 4,
+          "unit": "1",
+          "aggregationWindowSeconds": 60
+        },
+        "meanSpeed": {
+          "value": 3.2,
+          "unit": "m/s",
+          "aggregationWindowSeconds": 60
+        }
+      }
+    }
+  ]
+}

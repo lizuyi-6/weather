@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "0.1.0-example",
+  "datasetType": "city-model-manifest",
+  "datasetId": "synthetic-city-model-example",
+  "title": "Synthetic City Model Fixture",
+  "description": "A tiny invented procedural model for Provider development. It is not a model of any real city.",
+  "source": {
+    "mode": "synthetic",
+    "name": "hand-authored-demo-fixture",
+    "upstream": null,
+    "isRealWorldData": false,
+    "statement": "All geometry and attributes in this manifest are invented for software testing."
+  },
+  "license": {
+    "id": "NOASSERTION",
+    "name": "No license asserted by this fixture",
+    "url": null,
+    "statement": "No external source is claimed; use and redistribution follow the repository's own policy."
+  },
+  "crs": {
+    "id": "OGC:CRS84",
+    "coordinateOrder": [
+      "longitude",
+      "latitude"
+    ],
+    "heightReference": "local-synthetic-zero",
+    "statement": "Coordinates are arbitrary demo coordinates and assert no real-world location."
+  },
+  "generatedAt": "2026-01-01T00:00:00Z",
+  "observedAt": null,
+  "freshness": {
+    "isLive": false,
+    "status": "fixed-example",
+    "referenceTime": "2026-01-01T00:00:00Z",
+    "updateIntervalSeconds": null,
+    "maxAgeSeconds": null,
+    "statement": "This static fixture has no freshness guarantee and is never refreshed automatically."
+  },
+  "accuracy": {
+    "classification": "illustrative-only",
+    "horizontalMeters": null,
+    "verticalMeters": null,
+    "statement": "No surveyed or measured accuracy exists for invented geometry."
+  },
+  "bounds": {
+    "crs": "OGC:CRS84",
+    "west": 0.001,
+    "south": 0.001,
+    "east": 0.009,
+    "north": 0.009,
+    "minimumHeight": 0,
+    "maximumHeight": 42,
+    "horizontalUnit": "degree",
+    "heightUnit": "m"
+  },
+  "units": {
+    "longitude": "degree",
+    "latitude": "degree",
+    "height": "m"
+  },
+  "provider": {
+    "kind": "city-model",
+    "adapter": "synthetic-inline",
+    "resourceId": "synthetic-city-model-example",
+    "delivery": "inline-manifest"
+  },
+  "layers": [
+    {
+      "id": "synthetic-buildings",
+      "kind": "building-footprint-extrusions",
+      "representation": "inline-polygon-extrusion",
+      "heightProperty": "heightMeters",
+      "features": [
+        {
+          "id": "synthetic-building-001",
+          "footprint": [
+            [0.002, 0.002],
+            [0.004, 0.002],
+            [0.004, 0.004],
+            [0.002, 0.004],
+            [0.002, 0.002]
+          ],
+          "baseHeightMeters": 0,
+          "heightMeters": 24
+        },
+        {
+          "id": "synthetic-building-002",
+          "footprint": [
+            [0.006, 0.005],
+            [0.008, 0.005],
+            [0.008, 0.008],
+            [0.006, 0.008],
+            [0.006, 0.005]
+          ],
+          "baseHeightMeters": 0,
+          "heightMeters": 42
+        }
+      ]
+    }
+  ]
+}

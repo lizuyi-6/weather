@@ -1,0 +1,621 @@
+.sandbox-fallback {
+  --fallback-risk: #80909b;
+  --fallback-risk-soft: rgba(128, 144, 155, 0.18);
+  position: relative;
+  min-height: clamp(660px, 74vh, 860px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border, rgba(177, 197, 191, 0.14));
+  color: #dce7e3;
+  background: #101c1e;
+  isolation: isolate;
+}
+
+.sandbox-fallback-safe {
+  --fallback-risk: #78a896;
+  --fallback-risk-soft: rgba(120, 168, 150, 0.2);
+}
+
+.sandbox-fallback-caution {
+  --fallback-risk: #c49a5a;
+  --fallback-risk-soft: rgba(196, 154, 90, 0.2);
+}
+
+.sandbox-fallback-blocked {
+  --fallback-risk: #b96058;
+  --fallback-risk-soft: rgba(185, 96, 88, 0.2);
+}
+
+.sandbox-fallback-map,
+.sandbox-fallback-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sandbox-fallback-map {
+  display: block;
+}
+
+.fallback-map-background {
+  fill: #111e20;
+}
+
+.sandbox-fallback-scenario-reschedule .fallback-map-background {
+  fill: #152122;
+}
+
+.sandbox-fallback-scenario-no-window .fallback-map-background {
+  fill: #171d1f;
+}
+
+.fallback-contour {
+  fill: none;
+  stroke: rgba(121, 148, 143, 0.1);
+  stroke-width: 1;
+}
+
+.fallback-contour-two {
+  stroke-dasharray: 5 10;
+}
+
+.fallback-city-base {
+  fill: #192729;
+  stroke: rgba(145, 170, 163, 0.2);
+  stroke-width: 2;
+}
+
+.fallback-city-grid {
+  fill: #1e2e30;
+  stroke: rgba(131, 157, 150, 0.1);
+  stroke-dasharray: 2 7;
+}
+
+.fallback-road {
+  fill: none;
+  stroke: #303c3d;
+  stroke-linecap: square;
+  stroke-linejoin: round;
+  stroke-width: 24;
+}
+
+.fallback-road-primary {
+  stroke-width: 30;
+}
+
+.fallback-road-center {
+  fill: none;
+  stroke: rgba(130, 153, 148, 0.3);
+  stroke-dasharray: 12 10;
+  stroke-width: 1;
+}
+
+.fallback-building-left {
+  fill: #344549;
+  stroke: #536266;
+  stroke-width: 0.75;
+}
+
+.fallback-building-right {
+  fill: #27373b;
+  stroke: #48585b;
+  stroke-width: 0.75;
+}
+
+.fallback-building-roof {
+  fill: #56686a;
+  stroke: #73817f;
+  stroke-width: 0.8;
+}
+
+.fallback-building.highlighted .fallback-building-roof {
+  fill: #657b76;
+  stroke: #85a096;
+}
+
+.fallback-building-beacon {
+  stroke: var(--fallback-risk);
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+}
+
+.fallback-infrastructure {
+  opacity: 0.62;
+}
+
+.sandbox-fallback-map.focus-solar .fallback-solar-site,
+.sandbox-fallback-map.focus-wind .fallback-wind-site,
+.sandbox-fallback-map.focus-wetland .fallback-wetland-site {
+  opacity: 1;
+}
+
+.fallback-site-boundary {
+  fill: rgba(83, 113, 105, 0.14);
+  stroke: rgba(116, 153, 141, 0.48);
+  stroke-dasharray: 4 4;
+}
+
+.fallback-solar-panel {
+  fill: #385b60;
+  stroke: #75a39a;
+  stroke-width: 1;
+}
+
+.focus-solar .fallback-solar-panel {
+  fill: #476e6d;
+  stroke: #98b9ae;
+}
+
+.fallback-panel-grid {
+  stroke: rgba(191, 218, 208, 0.42);
+  stroke-width: 0.7;
+}
+
+.fallback-turbine-mast,
+.fallback-turbine-blades {
+  fill: none;
+  stroke: #8da09d;
+  stroke-linecap: round;
+}
+
+.fallback-turbine-mast {
+  stroke-width: 3;
+}
+
+.fallback-turbine-blades {
+  stroke-width: 2.5;
+}
+
+.fallback-turbine-hub {
+  fill: #bac8c5;
+  stroke: #536b67;
+}
+
+.focus-wind .fallback-turbine-blades,
+.focus-wind .fallback-turbine-mast {
+  stroke: #b4c9c3;
+}
+
+.fallback-wetland-water {
+  fill: rgba(53, 91, 91, 0.72);
+  stroke: #628986;
+  stroke-width: 1.5;
+}
+
+.fallback-wetland-channel {
+  fill: none;
+  stroke: rgba(151, 190, 181, 0.62);
+  stroke-dasharray: 3 5;
+}
+
+.fallback-wetland-island {
+  fill: #4d695d;
+  stroke: #789083;
+}
+
+.fallback-reeds {
+  fill: none;
+  stroke: #80976f;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.focus-wetland .fallback-wetland-water {
+  fill: rgba(62, 111, 107, 0.82);
+  stroke: #86aaa1;
+}
+
+.fallback-map-label {
+  fill: #829692;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.fallback-route-shadow,
+.fallback-route-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fallback-route-shadow {
+  stroke: rgba(7, 14, 15, 0.68);
+  stroke-width: 7;
+}
+
+.fallback-route-line {
+  stroke: var(--fallback-risk);
+  stroke-width: 3;
+}
+
+.fallback-route-caution .fallback-route-line {
+  stroke-dasharray: 16 8;
+}
+
+.fallback-route-blocked .fallback-route-line,
+.fallback-route-unknown .fallback-route-line {
+  stroke-dasharray: 5 9;
+}
+
+.fallback-route-node {
+  fill: #162326;
+  stroke: var(--fallback-risk);
+  stroke-width: 2;
+}
+
+.fallback-route-block {
+  fill: none;
+  stroke: var(--fallback-risk);
+  stroke-linecap: square;
+  stroke-width: 3;
+}
+
+.fallback-snapshot-marker {
+  fill: none;
+  stroke: #c4d3cf;
+  stroke-width: 1.25;
+}
+
+.fallback-snapshot-marker circle {
+  fill: var(--fallback-risk);
+  stroke: none;
+}
+
+.fallback-snapshot-marker text {
+  fill: #c4d3cf;
+  stroke: none;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.fallback-map-north circle {
+  fill: rgba(13, 25, 27, 0.74);
+  stroke: rgba(169, 191, 185, 0.34);
+}
+
+.fallback-map-north path {
+  fill: #8ca49e;
+}
+
+.fallback-map-north text,
+.fallback-map-scale text {
+  fill: #8ca09c;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  text-anchor: middle;
+}
+
+.fallback-map-scale path {
+  fill: none;
+  stroke: #718682;
+}
+
+.fallback-map-scale text {
+  text-anchor: start;
+}
+
+.sandbox-fallback-shade {
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8, 17, 18, 0.78), transparent 29%, transparent 69%, rgba(8, 17, 18, 0.66)),
+    linear-gradient(180deg, rgba(8, 17, 18, 0.72), transparent 24%, transparent 72%, rgba(8, 17, 18, 0.86)),
+    repeating-linear-gradient(180deg, rgba(205, 221, 217, 0.025) 0 1px, transparent 1px 4px);
+}
+
+.sandbox-fallback-header,
+.sandbox-fallback-metrics,
+.sandbox-fallback-navigation,
+.sandbox-fallback-route-card {
+  position: absolute;
+  z-index: 4;
+}
+
+.sandbox-fallback-header {
+  top: 18px;
+  right: 20px;
+  left: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.sandbox-fallback-title span,
+.sandbox-fallback-snapshot span,
+.sandbox-fallback-metrics span,
+.sandbox-fallback-route-heading span {
+  color: #92a6a2;
+  font-family: Bahnschrift, "Aptos Narrow", "Segoe UI", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sandbox-fallback-title h2 {
+  max-width: 430px;
+  margin: 4px 0 2px;
+  overflow: hidden;
+  color: #edf3ef;
+  font-family: Bahnschrift, "Aptos Display", "Segoe UI", sans-serif;
+  font-size: 22px;
+  font-weight: 520;
+  letter-spacing: -0.035em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandbox-fallback-title p {
+  margin: 0;
+  color: #81928f;
+  font-size: 9px;
+}
+
+.sandbox-fallback-snapshot {
+  min-width: 206px;
+  padding: 9px 11px;
+  border: 1px solid rgba(178, 199, 192, 0.17);
+  border-left: 2px solid var(--fallback-risk);
+  background: rgba(12, 22, 23, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.sandbox-fallback-snapshot strong,
+.sandbox-fallback-snapshot small {
+  display: block;
+}
+
+.sandbox-fallback-snapshot strong {
+  max-width: 230px;
+  margin-top: 4px;
+  overflow: hidden;
+  color: #d8e3df;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sandbox-fallback-snapshot small {
+  margin-top: 3px;
+  color: #70827f;
+  font-size: 7px;
+}
+
+.sandbox-fallback-metrics {
+  top: 97px;
+  left: 20px;
+  display: grid;
+  width: 120px;
+  border-top: 1px solid rgba(179, 199, 193, 0.18);
+  background: rgba(12, 22, 23, 0.62);
+}
+
+.sandbox-fallback-metrics > div {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  min-height: 37px;
+  align-items: baseline;
+  gap: 4px;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(179, 199, 193, 0.11);
+}
+
+.sandbox-fallback-metrics strong {
+  color: #d5dedb;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sandbox-fallback-metrics small {
+  min-width: 24px;
+  color: #6f817e;
+  font-size: 7px;
+}
+
+.sandbox-fallback-navigation {
+  right: 270px;
+  bottom: 19px;
+  left: 20px;
+  display: grid;
+  gap: 5px;
+}
+
+.sandbox-fallback-view-controls,
+.sandbox-fallback-district-controls {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 5px;
+  scrollbar-color: rgba(120, 168, 150, 0.38) transparent;
+  scrollbar-width: thin;
+}
+
+.sandbox-fallback-view-controls button,
+.sandbox-fallback-district-controls button {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid rgba(177, 197, 191, 0.14);
+  color: #788a87;
+  background: rgba(12, 22, 23, 0.68);
+  font-size: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sandbox-fallback-view-controls button:hover,
+.sandbox-fallback-view-controls button.active,
+.sandbox-fallback-district-controls button:hover,
+.sandbox-fallback-district-controls button.active {
+  border-color: rgba(143, 177, 166, 0.44);
+  color: #cedbd7;
+  background: rgba(38, 61, 58, 0.78);
+}
+
+.sandbox-fallback-view-controls button:active,
+.sandbox-fallback-district-controls button:active {
+  transform: scale(0.98);
+}
+
+.sandbox-fallback-route-card {
+  right: 20px;
+  bottom: 20px;
+  width: 232px;
+  padding: 12px;
+  border-top: 2px solid var(--fallback-risk);
+  background: rgba(11, 21, 22, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 16px 38px rgba(0, 0, 0, 0.16);
+}
+
+.sandbox-fallback-route-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sandbox-fallback-route-heading i {
+  width: 38px;
+  height: 4px;
+  background: var(--fallback-risk);
+  box-shadow: 0 0 0 3px var(--fallback-risk-soft);
+}
+
+.sandbox-fallback-route-card > strong {
+  display: block;
+  margin-top: 8px;
+  color: #e1eae6;
+  font-family: Bahnschrift, "Aptos Display", "Segoe UI", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.sandbox-fallback-route-card > p {
+  min-height: 24px;
+  margin: 3px 0 10px;
+  color: #80918e;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.sandbox-fallback-route-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 9px;
+  border-top: 1px solid rgba(179, 199, 193, 0.13);
+}
+
+.sandbox-fallback-route-stats span {
+  display: grid;
+  gap: 2px;
+  color: #758784;
+  font-size: 7px;
+}
+
+.sandbox-fallback-route-stats b {
+  color: #c9d4d0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+@media (max-width: 1050px) {
+  .sandbox-fallback {
+    min-height: 650px;
+  }
+
+  .sandbox-fallback-route-card {
+    width: 210px;
+  }
+
+  .sandbox-fallback-navigation {
+    right: 238px;
+  }
+}
+
+@media (max-width: 800px) {
+  .sandbox-fallback {
+    min-height: 680px;
+  }
+
+  .sandbox-fallback-map {
+    width: 132%;
+    max-width: none;
+    margin-left: -16%;
+  }
+
+  .sandbox-fallback-header {
+    right: 14px;
+    left: 14px;
+  }
+
+  .sandbox-fallback-title h2 {
+    max-width: 48vw;
+  }
+
+  .sandbox-fallback-title p,
+  .sandbox-fallback-snapshot small {
+    display: none;
+  }
+
+  .sandbox-fallback-snapshot {
+    min-width: 150px;
+  }
+
+  .sandbox-fallback-snapshot strong {
+    max-width: 170px;
+  }
+
+  .sandbox-fallback-metrics {
+    top: 94px;
+    left: 14px;
+  }
+
+  .sandbox-fallback-route-card {
+    right: 14px;
+    bottom: 105px;
+  }
+
+  .sandbox-fallback-navigation {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .sandbox-fallback-snapshot {
+    min-width: 126px;
+  }
+
+  .sandbox-fallback-snapshot strong {
+    max-width: 135px;
+    font-size: 8px;
+  }
+
+  .sandbox-fallback-route-card {
+    width: 192px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .sandbox-fallback {
+    --fallback-risk: #d5e3df;
+  }
+
+  .fallback-building-left,
+  .fallback-building-right,
+  .fallback-building-roof,
+  .fallback-route-node {
+    stroke-width: 1.5;
+  }
+}

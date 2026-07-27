@@ -1,0 +1,112 @@
+{
+  "type": "FeatureCollection",
+  "name": "Synthetic Airspace Fixture",
+  "schemaVersion": "0.1.0-example",
+  "datasetType": "airspace-volume-collection",
+  "datasetId": "synthetic-airspace-example",
+  "description": "One invented advisory volume for Provider tests. It is not real or regulated airspace.",
+  "source": {
+    "mode": "synthetic",
+    "name": "hand-authored-demo-fixture",
+    "upstream": null,
+    "isRealWorldData": false,
+    "statement": "The boundary, altitude range, status, and identifiers are all invented."
+  },
+  "license": {
+    "id": "NOASSERTION",
+    "name": "No license asserted by this fixture",
+    "url": null,
+    "statement": "No external source is claimed; use and redistribution follow the repository's own policy."
+  },
+  "crs": {
+    "id": "OGC:CRS84",
+    "coordinateOrder": [
+      "longitude",
+      "latitude"
+    ],
+    "heightReference": "local-synthetic-zero",
+    "statement": "This is application metadata; GeoJSON positions follow RFC 7946 longitude-latitude order."
+  },
+  "generatedAt": "2026-01-01T00:00:00Z",
+  "observedAt": null,
+  "freshness": {
+    "isLive": false,
+    "status": "fixed-example",
+    "referenceTime": "2026-01-01T00:00:00Z",
+    "updateIntervalSeconds": null,
+    "maxAgeSeconds": null,
+    "statement": "This static fixture is not an airspace feed and has no operational validity window."
+  },
+  "accuracy": {
+    "classification": "illustrative-only",
+    "horizontalMeters": null,
+    "verticalMeters": null,
+    "statement": "No surveyed boundary or altitude accuracy exists for this invented volume."
+  },
+  "bounds": {
+    "crs": "OGC:CRS84",
+    "west": 0.003,
+    "south": 0.003,
+    "east": 0.007,
+    "north": 0.007,
+    "minimumHeight": 30,
+    "maximumHeight": 120,
+    "horizontalUnit": "degree",
+    "heightUnit": "m"
+  },
+  "units": {
+    "longitude": "degree",
+    "latitude": "degree",
+    "altitude": "m"
+  },
+  "provider": {
+    "kind": "airspace",
+    "adapter": "geojson",
+    "resourceId": "synthetic-airspace-example",
+    "delivery": "snapshot"
+  },
+  "bbox": [
+    0.003,
+    0.003,
+    0.007,
+    0.007
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "id": "synthetic-advisory-volume-001",
+      "properties": {
+        "name": "Synthetic Demonstration Volume",
+        "kind": "advisory-volume",
+        "status": "example-only",
+        "restriction": "none",
+        "lowerAltitude": {
+          "value": 30,
+          "unit": "m",
+          "reference": "local-synthetic-zero"
+        },
+        "upperAltitude": {
+          "value": 120,
+          "unit": "m",
+          "reference": "local-synthetic-zero"
+        },
+        "activeWindow": null,
+        "observedAt": null,
+        "sourceMode": "synthetic",
+        "statement": "This feature has no legal or operational effect."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.003, 0.003],
+            [0.007, 0.003],
+            [0.007, 0.007],
+            [0.003, 0.007],
+            [0.003, 0.003]
+          ]
+        ]
+      }
+    }
+  ]
+}

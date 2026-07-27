@@ -1,0 +1,668 @@
+.time-director {
+  --director-surface: #111d1f;
+  --director-raised: #172527;
+  --director-border: rgba(172, 194, 188, 0.18);
+  --director-border-strong: rgba(172, 194, 188, 0.32);
+  --director-text: #dce6e2;
+  --director-muted: #82928f;
+  --director-safe: #789b8e;
+  --director-caution: #b08c58;
+  --director-blocked: #a85f58;
+  --director-unknown: #667674;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 246px;
+  color: var(--director-text);
+  border-top: 1px solid var(--director-border);
+  border-bottom: 1px solid var(--director-border);
+  background:
+    linear-gradient(rgba(185, 204, 198, 0.025) 1px, transparent 1px),
+    var(--director-surface);
+  background-size: 100% 28px;
+  isolation: isolate;
+}
+
+.time-director::before {
+  position: absolute;
+  z-index: 2;
+  top: -1px;
+  left: 0;
+  width: 74px;
+  height: 2px;
+  background: var(--director-safe);
+  content: '';
+}
+
+.time-director-header {
+  display: flex;
+  min-width: 0;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 18px;
+  border-right: 1px solid var(--director-border);
+  border-bottom: 1px solid var(--director-border);
+}
+
+.time-director-title-block {
+  min-width: 0;
+}
+
+.time-director-kicker,
+.time-director-weather-heading span {
+  display: block;
+  color: #728682;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.time-director-title-block h2 {
+  margin: 4px 0 2px;
+  font-family: Bahnschrift, "Aptos Display", "Microsoft YaHei", sans-serif;
+  font-size: 18px;
+  font-weight: 520;
+  letter-spacing: -0.025em;
+}
+
+.time-director-title-block p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--director-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time-director-current-status {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-director-current-status strong,
+.time-director-current-status small {
+  display: block;
+  text-align: right;
+}
+
+.time-director-current-status strong {
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.time-director-current-status small {
+  margin-top: 3px;
+  color: var(--director-muted);
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 8px;
+}
+
+.time-director-risk-flag {
+  min-width: 43px;
+  padding: 5px 7px;
+  border: 1px solid currentColor;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.time-director-controls {
+  grid-column: 1;
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 18px;
+  border-right: 1px solid var(--director-border);
+  border-bottom: 1px solid var(--director-border);
+  background: rgba(8, 16, 18, 0.32);
+}
+
+.time-director-controls button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--director-border-strong);
+  border-radius: 2px;
+  color: #a6b5b1;
+  background: #152224;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.time-director-controls button:hover:not(:disabled) {
+  border-color: var(--director-safe);
+  color: #edf3f0;
+  background: #1c2d2c;
+}
+
+.time-director-controls button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.time-director-controls button:focus-visible,
+.time-director-frame:focus-visible,
+.time-director-tracks:focus-visible,
+.time-director-range-row input:focus-visible {
+  outline: 2px solid #9fb8af;
+  outline-offset: 2px;
+}
+
+.time-director-controls button:disabled,
+.time-director-frame:disabled,
+.time-director-range-row input:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.time-director-controls svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 1.5;
+}
+
+.time-director-controls svg path[d^="m7"] {
+  fill: currentColor;
+  stroke: none;
+}
+
+.time-director-controls svg path[d^="M6 5"] {
+  fill: currentColor;
+  stroke: currentColor;
+}
+
+.time-director-icon-next {
+  transform: rotate(180deg);
+}
+
+.time-director-icon-button {
+  width: 32px;
+  padding: 0;
+}
+
+.time-director-play-button {
+  min-width: 76px;
+  gap: 7px;
+  padding: 0 12px;
+}
+
+.time-director-play-button span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.time-director-speed-button {
+  min-width: 38px;
+  padding: 0 8px;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 10px;
+}
+
+.time-director-playback-state {
+  margin-left: 7px;
+  color: var(--director-muted);
+  font-size: 9px;
+}
+
+.time-director-console {
+  grid-column: 1;
+  min-width: 0;
+  padding: 14px 18px 18px;
+  border-right: 1px solid var(--director-border);
+}
+
+.time-director-range-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+
+.time-director-range-row label {
+  color: #8b9b98;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.time-director-range-row input {
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.time-director-range-row input::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 0;
+  background: linear-gradient(
+    90deg,
+    var(--director-safe) 0,
+    var(--director-safe) var(--time-director-progress),
+    #33423f var(--time-director-progress),
+    #33423f 100%
+  );
+}
+
+.time-director-range-row input::-webkit-slider-thumb {
+  width: 9px;
+  height: 17px;
+  margin-top: -7px;
+  border: 1px solid #d1ded9;
+  border-radius: 0;
+  appearance: none;
+  background: #657f77;
+}
+
+.time-director-range-row input::-moz-range-track {
+  height: 3px;
+  border: none;
+  border-radius: 0;
+  background: #33423f;
+}
+
+.time-director-range-row input::-moz-range-progress {
+  height: 3px;
+  background: var(--director-safe);
+}
+
+.time-director-range-row input::-moz-range-thumb {
+  width: 9px;
+  height: 17px;
+  border: 1px solid #d1ded9;
+  border-radius: 0;
+  background: #657f77;
+}
+
+.time-director-frame-strip,
+.time-director-track-cells {
+  display: grid;
+  min-width: 576px;
+  grid-template-columns: repeat(24, minmax(24px, 1fr));
+}
+
+.time-director-frame-strip {
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.time-director-frame {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 41px;
+  place-content: center;
+  gap: 2px;
+  padding: 4px 1px;
+  border: 0;
+  border-right: 1px solid rgba(178, 198, 192, 0.1);
+  color: #7e918d;
+  background: rgba(18, 31, 32, 0.64);
+  cursor: pointer;
+}
+
+.time-director-frame:first-child {
+  border-left: 1px solid rgba(178, 198, 192, 0.1);
+}
+
+.time-director-frame:hover:not(:disabled) {
+  color: #d9e3df;
+  background: #1d2e2e;
+}
+
+.time-director-frame.selected {
+  color: #eef3f0;
+  background: #2a3b38;
+}
+
+.time-director-frame.selected::before {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  left: 4px;
+  height: 2px;
+  background: #a1b8af;
+  content: '';
+}
+
+.time-director-frame span {
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 9px;
+}
+
+.time-director-frame small {
+  color: #657773;
+  font-size: 7px;
+}
+
+.time-director-tracks {
+  min-width: 0;
+  margin-top: 10px;
+  overflow-x: auto;
+  border-top: 1px solid var(--director-border);
+}
+
+.time-director-track-row {
+  display: grid;
+  min-width: 666px;
+  grid-template-columns: 90px minmax(576px, 1fr);
+  border-bottom: 1px solid rgba(172, 194, 188, 0.11);
+}
+
+.time-director-track-label {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  padding: 6px 9px 6px 0;
+  border-right: 1px solid var(--director-border);
+}
+
+.time-director-track-label strong,
+.time-director-track-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time-director-track-label strong {
+  color: #a8b8b4;
+  font-size: 9px;
+}
+
+.time-director-track-label span {
+  margin-top: 2px;
+  color: #60726e;
+  font-size: 7px;
+}
+
+.time-director-track-cell {
+  position: relative;
+  display: grid;
+  min-height: 31px;
+  place-items: center;
+  border-right: 1px solid rgba(172, 194, 188, 0.08);
+  color: transparent;
+  font-family: "Microsoft YaHei", sans-serif;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.time-director-track-cell.current::after {
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: 1px;
+  background: rgba(231, 239, 235, 0.72);
+  content: '';
+}
+
+.time-director-track-cell.primary.active {
+  color: #dceae4;
+  background: #49665c;
+}
+
+.time-director-track-cell.alternative.active {
+  color: #d7dfdc;
+  background:
+    repeating-linear-gradient(135deg, transparent 0, transparent 3px, rgba(218, 229, 225, 0.1) 3px, rgba(218, 229, 225, 0.1) 5px),
+    #42514e;
+}
+
+.time-director-track-cell.risk {
+  color: #e5ece9;
+}
+
+.risk-safe {
+  color: var(--director-safe);
+}
+
+.risk-caution {
+  color: var(--director-caution);
+}
+
+.risk-blocked {
+  color: var(--director-blocked);
+}
+
+.risk-unknown {
+  color: var(--director-unknown);
+}
+
+.time-director-track-cell.risk-safe {
+  background: rgba(85, 125, 111, 0.78);
+}
+
+.time-director-track-cell.risk-caution {
+  background: rgba(151, 112, 61, 0.8);
+}
+
+.time-director-track-cell.risk-blocked {
+  background: rgba(145, 71, 65, 0.82);
+}
+
+.time-director-track-cell.risk-unknown {
+  background:
+    repeating-linear-gradient(135deg, #485451 0, #485451 4px, #3d4846 4px, #3d4846 8px);
+}
+
+.time-director-weather {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  min-width: 0;
+  padding: 16px;
+  background: rgba(8, 16, 18, 0.34);
+}
+
+.time-director-weather-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--director-border);
+}
+
+.time-director-weather-heading h3 {
+  margin: 5px 0 0;
+  font-size: 13px;
+  font-weight: 520;
+}
+
+.time-director-weather-heading > strong {
+  padding: 4px 6px;
+  border: 1px solid var(--director-border-strong);
+  color: #a9bab5;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.time-director-weather dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+}
+
+.time-director-weather-metric {
+  min-width: 0;
+  padding: 12px 8px;
+  border-right: 1px solid rgba(172, 194, 188, 0.1);
+  border-bottom: 1px solid rgba(172, 194, 188, 0.1);
+}
+
+.time-director-weather-metric:nth-child(2n) {
+  border-right: 0;
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+.time-director-weather-metric:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.time-director-weather-metric dt {
+  color: #71837f;
+  font-size: 8px;
+}
+
+.time-director-weather-metric dd {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 5px 0 0;
+}
+
+.time-director-weather-metric strong {
+  overflow: hidden;
+  color: #d4dedb;
+  font-family: Consolas, "SFMono-Regular", monospace;
+  font-size: 15px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.time-director-weather-metric span {
+  color: #667975;
+  font-size: 7px;
+}
+
+.time-director-empty {
+  grid-column: 1;
+  display: grid;
+  min-height: 164px;
+  place-content: center;
+  gap: 5px;
+  border-right: 1px solid var(--director-border);
+  color: #a6b5b1;
+  text-align: center;
+}
+
+.time-director-empty strong {
+  font-size: 11px;
+}
+
+.time-director-empty span {
+  color: var(--director-muted);
+  font-size: 9px;
+}
+
+.time-director-disabled::after {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(11, 20, 21, 0.25);
+  content: '';
+}
+
+@media (max-width: 900px) {
+  .time-director {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .time-director-header,
+  .time-director-controls,
+  .time-director-console,
+  .time-director-empty {
+    border-right: 0;
+  }
+
+  .time-director-weather {
+    grid-column: 1;
+    grid-row: auto;
+    border-top: 1px solid var(--director-border);
+  }
+
+  .time-director-weather dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .time-director-weather-metric,
+  .time-director-weather-metric:nth-child(2n) {
+    padding: 10px;
+    border-right: 1px solid rgba(172, 194, 188, 0.1);
+    border-bottom: 1px solid rgba(172, 194, 188, 0.1);
+  }
+
+  .time-director-weather-metric:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .time-director-weather-metric:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .time-director-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .time-director-title-block p {
+    display: none;
+  }
+
+  .time-director-current-status {
+    align-items: flex-end;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+
+  .time-director-controls,
+  .time-director-console {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .time-director-playback-state {
+    display: none;
+  }
+
+  .time-director-range-row {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+
+  .time-director-weather dl {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .time-director-weather-metric:nth-child(3n) {
+    border-right: 1px solid rgba(172, 194, 188, 0.1);
+  }
+
+  .time-director-weather-metric:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .time-director-weather-metric:nth-last-child(-n + 3) {
+    border-bottom: 1px solid rgba(172, 194, 188, 0.1);
+  }
+
+  .time-director-weather-metric:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-director *,
+  .time-director *::before,
+  .time-director *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

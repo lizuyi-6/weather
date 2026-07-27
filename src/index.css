@@ -1,0 +1,123 @@
+:root {
+  font-family: Bahnschrift, "Aptos", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #e8eef6;
+  background: #07111c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --background: #07111c;
+  --rail: #0b1724;
+  --work-surface: #0e1b29;
+  --raised: #132333;
+  --raised-strong: #172a3d;
+  --border: #263b4f;
+  --border-soft: #1c3042;
+  --text: #e8eef6;
+  --text-secondary: #9aadc0;
+  --text-muted: #8298ac;
+  --safe: #78a896;
+  --safe-soft: rgba(120, 168, 150, 0.12);
+  --caution: #c49a5a;
+  --caution-soft: rgba(196, 154, 90, 0.13);
+  --blocked: #dc7d74;
+  --blocked-soft: rgba(220, 125, 116, 0.12);
+  --info: #7e9f9a;
+  --info-soft: rgba(126, 159, 154, 0.12);
+  --purple: #a78bfa;
+  --rain: #38bdf8;
+  --temperature: #fb923c;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--background);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(88, 174, 232, 0.42);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #314a61;
+  background-clip: padding-box;
+}
+
+.fatal-error {
+  display: grid;
+  width: min(620px, calc(100% - 40px));
+  min-height: 100vh;
+  margin: 0 auto;
+  align-content: center;
+  justify-items: start;
+}
+
+.fatal-error span {
+  color: var(--blocked);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.fatal-error h1 {
+  margin: 12px 0 8px;
+  font-size: 24px;
+}
+
+.fatal-error p {
+  max-width: 520px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.fatal-error button {
+  margin-top: 20px;
+  padding: 10px 18px;
+  border: 1px solid var(--blocked);
+  color: var(--blocked);
+  background: transparent;
+  cursor: pointer;
+}
