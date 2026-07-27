@@ -29,6 +29,23 @@ function createWeatherPoint(overrides: Partial<WeatherPoint> = {}): WeatherPoint
 }
 
 describe("evaluateRiskPoints", () => {
+  it("uses adjacent 15-minute timestamps as each risk point validity interval", () => {
+    const riskPoints = evaluateRiskPoints(
+      [
+        createWeatherPoint({ timestamp: "2026-07-25T08:00:00.000Z" }),
+        createWeatherPoint({ timestamp: "2026-07-25T08:15:00.000Z" }),
+        createWeatherPoint({ timestamp: "2026-07-25T08:30:00.000Z" }),
+      ],
+      deviceProfile,
+    );
+
+    expect(riskPoints.map(({ validTo }) => validTo)).toEqual([
+      "2026-07-25T08:15:00.000Z",
+      "2026-07-25T08:30:00.000Z",
+      "2026-07-25T08:45:00.000Z",
+    ]);
+  });
+
   it("marks sustained wind at 80 percent of the limit as caution", () => {
     const [riskPoint] = evaluateRiskPoints(
       [createWeatherPoint({ windSpeed: deviceProfile.maxWind * 0.8 })],

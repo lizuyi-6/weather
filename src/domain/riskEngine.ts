@@ -554,14 +554,40 @@ function assessWeatherStatus(
   };
 }
 
-function determineValidTo(timestamp: string): string {
+function determineValidTo(
+  timestamp: string,
+  nextTimestamp: string | undefined,
+  previousTimestamp: string | undefined,
+): string {
   const timestampMilliseconds = Date.parse(timestamp);
-  return Number.isFinite(timestampMilliseconds)
-    ? new Date(timestampMilliseconds + ONE_HOUR_MILLISECONDS).toISOString()
-    : timestamp;
+  if (!Number.isFinite(timestampMilliseconds)) return timestamp;
+
+  const nextTimestampMilliseconds = nextTimestamp ? Date.parse(nextTimestamp) : Number.NaN;
+  if (
+    Number.isFinite(nextTimestampMilliseconds)
+    && nextTimestampMilliseconds > timestampMilliseconds
+  ) {
+    return new Date(nextTimestampMilliseconds).toISOString();
+  }
+
+  const previousTimestampMilliseconds = previousTimestamp
+    ? Date.parse(previousTimestamp)
+    : Number.NaN;
+  const previousIntervalMilliseconds = timestampMilliseconds - previousTimestampMilliseconds;
+  const inferredIntervalMilliseconds = Number.isFinite(previousIntervalMilliseconds)
+    && previousIntervalMilliseconds > 0
+    ? previousIntervalMilliseconds
+    : ONE_HOUR_MILLISECONDS;
+
+  return new Date(timestampMilliseconds + inferredIntervalMilliseconds).toISOString();
 }
 
-function evaluateRiskPoint(weatherPoint: WeatherPoint, profile: DeviceProfile): RiskPoint {
+function evaluateRiskPoint(
+  weatherPoint: WeatherPoint,
+  profile: DeviceProfile,
+  nextTimestamp: string | undefined,
+  previousTimestamp: string | undefined,
+): RiskPoint {
   const normalizedMargin = normalizeMargin(profile.thresholdMargin);
   const windCautionRatio = Math.min(0.8, 1 - normalizedMargin);
   const standardCautionRatio = 1 - normalizedMargin;
@@ -630,7 +656,11 @@ function evaluateRiskPoint(weatherPoint: WeatherPoint, profile: DeviceProfile): 
 
   return {
     timestamp: weatherPoint.timestamp,
-    validTo: determineValidTo(weatherPoint.timestamp),
+    validTo: determineValidTo(
+      weatherPoint.timestamp,
+      nextTimestamp,
+      previousTimestamp,
+    ),
     state,
     score,
     hardBlocks,
@@ -644,7 +674,12 @@ export function evaluateRiskPoints(
   profile: DeviceProfile,
 ): RiskPoint[] {
   const normalizationResult = normalizeWeatherPoints(weatherPoints);
-  return normalizationResult.weatherPoints.map((weatherPoint) =>
-    evaluateRiskPoint(weatherPoint, profile),
+  return normalizationResult.weatherPoints.map((weatherPoint, weatherPointIndex, normalizedPoints) =>
+    evaluateRiskPoint(
+      weatherPoint,
+      profile,
+      normalizedPoints[weatherPointIndex + 1]?.timestamp,
+      normalizedPoints[weatherPointIndex - 1]?.timestamp,
+    ),
   );
 }

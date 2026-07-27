@@ -1,4 +1,5 @@
-const MAXIMUM_TIMELINE_FRAMES = 24
+const MAXIMUM_TIMELINE_FRAMES = 96
+const TIMELINE_DURATION_MILLISECONDS = 24 * 60 * 60 * 1_000
 
 interface TimestampedPoint {
   timestamp: string
@@ -21,8 +22,15 @@ export function createTimelineTimestamps(
     uniqueTimestamps.set(timestampMilliseconds, point.timestamp)
   }
 
-  return [...uniqueTimestamps.entries()]
+  const sortedTimestampEntries = [...uniqueTimestamps.entries()]
     .sort(([firstTimestamp], [secondTimestamp]) => firstTimestamp - secondTimestamp)
+  const firstTimestampMilliseconds = sortedTimestampEntries[0]?.[0]
+
+  return sortedTimestampEntries
+    .filter(([timestampMilliseconds]) => (
+      firstTimestampMilliseconds === undefined
+      || timestampMilliseconds < firstTimestampMilliseconds + TIMELINE_DURATION_MILLISECONDS
+    ))
     .slice(0, MAXIMUM_TIMELINE_FRAMES)
     .map(([, timestamp]) => timestamp)
 }

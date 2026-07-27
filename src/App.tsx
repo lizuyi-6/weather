@@ -2,7 +2,12 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import './App.css'
 import { demoScenarios, demoWeatherAdapter, getDemoScenario } from './adapters/demoWeather'
-import type { DemoForecastSource, DemoScenarioId } from './adapters/demoWeather'
+import type { DemoScenarioId } from './adapters/demoWeather'
+import {
+  isLiveWeatherModeRequested,
+  tianjiWeatherAdapter,
+} from './adapters/tianjiWeather'
+import type { ForecastSourceMetadata } from './adapters/weatherAdapter'
 import { requestForecastWithPolicy } from './adapters/weatherAdapter'
 import {
   buildMissionPlan,
@@ -35,7 +40,7 @@ const RULESET_VERSION = WEATHEROPS_RULESET_VERSION
 interface AnalysisSnapshot {
   mission: Mission
   weatherPoints: readonly WeatherPoint[]
-  forecastSource: DemoForecastSource
+  forecastSource: ForecastSourceMetadata
   riskPoints: readonly RiskPoint[]
   windowSelection: WindowSelection
   generatedAt: string
@@ -100,6 +105,27 @@ function cloneMission(mission: Mission): Mission {
     ...mission,
     deviceProfile: { ...mission.deviceProfile },
   }
+}
+
+function createUpcomingLiveDesiredStart(currentTimestamp = Date.now()): string {
+  const planningLeadTimeMilliseconds = 60 * 60 * 1_000
+  const quarterHourMilliseconds = 15 * 60 * 1_000
+  const candidateTimestamp = Math.ceil(
+    (currentTimestamp + planningLeadTimeMilliseconds) / quarterHourMilliseconds,
+  ) * quarterHourMilliseconds
+  const chinaStandardTime = new Date(candidateTimestamp + 8 * 60 * 60 * 1_000)
+
+  return `${chinaStandardTime.toISOString().slice(0, 19)}+08:00`
+}
+
+function prepareMissionForWeatherMode(mission: Mission, liveWeatherIsEnabled: boolean): Mission {
+  const missionCopy = cloneMission(mission)
+
+  if (liveWeatherIsEnabled) {
+    missionCopy.desiredStart = createUpcomingLiveDesiredStart()
+  }
+
+  return missionCopy
 }
 
 function doesRiskPointOverlapProtectedWindow(
@@ -195,12 +221,16 @@ function calculateDecisionLabel(
 
 function App() {
   const initialScenario = getDemoScenario('recommended')
+  const liveWeatherIsEnabled = typeof window !== 'undefined'
+    && isLiveWeatherModeRequested(window.location.search)
   const sandboxCapability = useSandboxCapability()
   const [activeScenarioId, setActiveScenarioId] = useState<DemoScenarioId>(initialScenario.id)
   const [missionPrompt, setMissionPrompt] = useState(initialScenario.prompt)
-  const [mission, setMission] = useState<Mission>(initialScenario.mission)
+  const [mission, setMission] = useState<Mission>(() => (
+    prepareMissionForWeatherMode(initialScenario.mission, liveWeatherIsEnabled)
+  ))
   const [weatherPoints, setWeatherPoints] = useState<readonly WeatherPoint[]>(initialScenario.weatherPoints)
-  const [forecastSource, setForecastSource] = useState<DemoForecastSource>(initialScenario.source)
+  const [forecastSource, setForecastSource] = useState<ForecastSourceMetadata>(initialScenario.source)
   const [workspaceState, setWorkspaceState] = useState<WorkspaceState>('awaiting-confirmation')
   const [analysisSnapshot, setAnalysisSnapshot] = useState<AnalysisSnapshot | null>(null)
   const [selectedTimestamp, setSelectedTimestamp] = useState<string | null>(null)
@@ -221,6 +251,14 @@ function App() {
   const resultMission = analysisSnapshot?.mission ?? mission
   const resultWeatherPoints = analysisSnapshot?.weatherPoints ?? weatherPoints
   const resultForecastSource = analysisSnapshot?.forecastSource ?? forecastSource
+  const sourceStatusTitle = liveWeatherIsEnabled
+    ? '中科天机 / 15分钟预报'
+    : '数字沙盘 / 演示快照'
+  const sourceStatusDetail = liveWeatherIsEnabled && !analysisSnapshot
+    ? `${mission.location} · 确认后请求实时预报`
+    : `${resultForecastSource.locationName} · 数据时间 ${formatDateTime(resultForecastSource.issuedAt)}`
+  const weatherResolutionLabel = liveWeatherIsEnabled ? '15MIN' : '1H'
+  const weatherModeLabel = liveWeatherIsEnabled ? 'LIVE API / 能见度待核验' : 'SNAPSHOT / 非实时'
 
   const primaryWindow = windowSelection.primary
   const selectedRiskPoint = riskPoints.find((riskPoint) => riskPoint.timestamp === selectedTimestamp)
@@ -344,7 +382,7 @@ function App() {
     setActiveScenarioId(scenarioId)
     setCityViewLevel(nextViewLevel)
     setMissionPrompt(scenario.prompt)
-    setMission(cloneMission(scenario.mission))
+    setMission(prepareMissionForWeatherMode(scenario.mission, liveWeatherIsEnabled))
     setWeatherPoints(scenario.weatherPoints)
     setForecastSource(scenario.source)
     setAnalysisSnapshot(null)
@@ -386,10 +424,13 @@ function App() {
 
     try {
       const forecastDataset = await requestForecastWithPolicy(
-        demoWeatherAdapter,
+        liveWeatherIsEnabled ? tianjiWeatherAdapter : demoWeatherAdapter,
         { mission: missionSnapshot, scenarioId: activeScenarioId },
         requestController.signal,
-        { timeoutMilliseconds: 4_000, maximumAttempts: 2 },
+        {
+          timeoutMilliseconds: liveWeatherIsEnabled ? 15_000 : 4_000,
+          maximumAttempts: 2,
+        },
       )
 
       if (currentRequestId !== requestSequence.current || requestController.signal.aborted) {
@@ -446,7 +487,11 @@ function App() {
             return riskPoint.state === 'blocked' || riskPoint.state === 'unknown'
           })
       setSelectedTimestamp(selectedPoint?.timestamp ?? latestRiskPoints[0]?.timestamp ?? null)
-      setNotification(latestSelection.primary ? '风险计算完成，已生成主窗口与备选方案' : '计算完成：未来 24 小时无可用连续窗口')
+      setNotification(latestSelection.primary
+        ? '风险计算完成，已生成主窗口与备选方案'
+        : liveWeatherIsEnabled
+          ? '实时计算完成：能见度未由供应商提供，当前无法生成已校核窗口'
+          : '计算完成：未来 24 小时无可用连续窗口')
     } catch (error) {
       if (currentRequestId !== requestSequence.current || requestController.signal.aborted) {
         return
@@ -594,8 +639,8 @@ function App() {
         </div>
 
         <div className="source-status">
-          <span className="status-pulse snapshot" />
-          <div><strong>数字沙盘 / 演示快照</strong><span>{resultForecastSource.locationName} · 数据时间 {formatDateTime(resultForecastSource.issuedAt)}</span></div>
+          <span className={`status-pulse ${liveWeatherIsEnabled ? 'live' : 'snapshot'}`} />
+          <div><strong>{sourceStatusTitle}</strong><span>{sourceStatusDetail}</span></div>
           <button
             aria-pressed={isCinemaMode}
             className="header-action cinema-action"
@@ -670,11 +715,13 @@ function App() {
         <section className="analysis-stage">
           <div className="analysis-context-strip">
             <span><strong>24H</strong> 预报范围</span>
-            <span><strong>1H</strong> 数据分辨率</span>
+            <span><strong>{weatherResolutionLabel}</strong> 数据分辨率</span>
             <span><strong>{mission.operationDurationMinutes + mission.bufferBeforeMinutes + mission.bufferAfterMinutes}MIN</strong> 保护时长</span>
             <span><strong>{RULESET_VERSION}</strong> 规则版本</span>
             <span><strong>{sandboxCapability.status === 'ready' ? sandboxCapability.quality.toUpperCase() : 'AUTO'}</strong> 图形质量</span>
-            <span className="snapshot-flag">SNAPSHOT / 非实时</span>
+            <span className={`snapshot-flag ${liveWeatherIsEnabled ? 'live' : ''}`}>
+              {weatherModeLabel}
+            </span>
           </div>
 
           {workspaceState === 'evaluating' ? (
@@ -686,7 +733,7 @@ function App() {
           ) : null}
 
           {workspaceState === 'error' ? <div className="error-banner" role="alert"><strong>分析未完成</strong><span>{errorMessage}</span><button onClick={() => void handleAnalyzeMission()} type="button">重试分析</button></div> : null}
-          {workspaceState === 'awaiting-confirmation' ? <div className="outdated-banner" role="status"><span>暂无正式分析结果</span><strong>演示快照绑定地点和日期，确认参数后才会运行安全判断。</strong></div> : null}
+          {workspaceState === 'awaiting-confirmation' ? <div className="outdated-banner" role="status"><span>暂无正式分析结果</span><strong>{liveWeatherIsEnabled ? '确认参数后将请求中科天机双订阅预报；缺失能见度时系统保持未核验。' : '演示快照绑定地点和日期，确认参数后才会运行安全判断。'}</strong></div> : null}
 
           {sandboxCapability.status === 'pending' ? (
             <div className="sandbox-module-loading" role="status">正在检测图形能力...</div>
@@ -895,7 +942,7 @@ function App() {
             <section><h2>起飞前复核</h2>{checklistItems.map((checklistItem, index) => <p key={checklistItem}>{operatorChecks[index] ? '[已确认]' : '[待确认]'} {checklistItem}</p>)}</section>
             <section><h2>中止条件</h2><p>持续风速 ≥ {resultMission.deviceProfile.maxWind} m/s</p><p>阵风 ≥ {resultMission.deviceProfile.maxGust} m/s</p><p>小时降水 &gt; {resultMission.deviceProfile.precipitationLimit} mm/h</p><p>能见度 &lt; {resultMission.deviceProfile.visibilityMin} m</p></section>
             <section><h2>数据与追溯</h2><p>{resultForecastSource.provider}</p><p>绑定地点：{resultForecastSource.locationName}（{resultForecastSource.coordinates.latitude.toFixed(3)}, {resultForecastSource.coordinates.longitude.toFixed(3)}）</p><p>数据时间：{formatDateTime(resultForecastSource.issuedAt)}</p><p>覆盖范围：{formatDateTime(resultForecastSource.coverageStart)} - {formatDateTime(resultForecastSource.coverageEnd)}</p></section>
-            <section><h2>任务卡信息</h2><p>任务卡 ID：WO-{analysisSnapshot.requestId}-{Date.parse(analysisSnapshot.generatedAt)}</p><p>结果生成：{formatDateTime(analysisSnapshot.generatedAt)}</p><p>数据状态：演示快照 / 非实时</p><p>操作员签名：________________</p></section>
+            <section><h2>任务卡信息</h2><p>任务卡 ID：WO-{analysisSnapshot.requestId}-{Date.parse(analysisSnapshot.generatedAt)}</p><p>结果生成：{formatDateTime(analysisSnapshot.generatedAt)}</p><p>数据状态：{resultForecastSource.mode === 'live' ? '中科天机数值预报 / 能见度待核验' : '演示快照 / 非实时'}</p><p>操作员签名：________________</p></section>
           </div>
           <footer>气象决策辅助，不构成飞行许可或安全保证。执行前必须完成现场复核，并遵守当地空域与飞行管理要求。</footer>
         </section>

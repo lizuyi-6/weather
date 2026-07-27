@@ -7,7 +7,7 @@ test.describe('WeatherOps WebGL sandbox', () => {
 
   test('renders, changes spatial level, and recovers from context loss', async ({ page }) => {
     test.setTimeout(60_000)
-    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await page.goto('/?weather=demo', { waitUntil: 'domcontentloaded' })
 
     const webGLSandbox = page.getByRole('region', { name: '行业三维示意沙盘' })
     await expect(webGLSandbox).toBeVisible({ timeout: 30_000 })

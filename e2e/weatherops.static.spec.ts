@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test'
 test.use({ reducedMotion: 'reduce' })
 
 async function openStaticWorkspace(page: Page) {
-  await page.goto('/?sandbox=static', { waitUntil: 'domcontentloaded' })
+  await page.goto('/?sandbox=static&weather=demo', { waitUntil: 'domcontentloaded' })
 
   const staticSandbox = page.getByRole('region', {
     name: '低空城市静态等轴测沙盘',

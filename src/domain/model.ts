@@ -12,11 +12,33 @@ export interface WeatherPoint {
   timestamp: string;
   temperature: number | null;
   windSpeed: number | null;
+  windDirection?: number | null;
   windGust: number | null;
   precipitation: number | null;
   humidity: number | null;
   visibility: number | null;
   status: WeatherStatus | null;
+  windProfile?: readonly WindLayerPoint[];
+  diagnostics?: WeatherDiagnostics;
+}
+
+export interface WindLayerPoint {
+  heightMeters: number;
+  speed: number | null;
+  direction: number | null;
+}
+
+export interface WeatherDiagnostics {
+  surfacePressurePascals: number | null;
+  qnhHectopascals: number | null;
+  lowCloudFraction: number | null;
+  middleCloudFraction: number | null;
+  highCloudFraction: number | null;
+  totalCloudFraction: number | null;
+  baseReflectivityDbz: number | null;
+  maximumReflectivityDbz: number | null;
+  convectiveAvailablePotentialEnergy: number | null;
+  dustConcentrationMicrogramsPerCubicMeter: number | null;
 }
 
 export interface DeviceProfile {

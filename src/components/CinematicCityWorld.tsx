@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import type { DemoScenarioId } from '../adapters/demoWeather'
 import type { RiskPoint, RiskState } from '../domain/model'
 import type { SandboxQuality } from '../hooks/useSandboxCapability'
+import { DetailedCommandTower } from './DetailedCommandTower'
 import { IndustrySceneAssets } from './IndustrySceneAssets'
 import {
   CITY_DISTRICTS,
@@ -738,33 +739,11 @@ function UrbanFabric({ quality }: { quality: Exclude<SandboxQuality, 'static'> }
 }
 
 function CivicSkyline({ quality }: { quality: Exclude<SandboxQuality, 'static'> }) {
-  const crownColor = '#b8e4df'
-
   return (
     <group position={[-12, 0.35, -36]}>
-      <RoundedBox args={[24, 8, 20]} castShadow position={[0, 4, 0]} radius={1.8} receiveShadow smoothness={4}>
-        <meshPhysicalMaterial clearcoat={0.35} color="#586d73" metalness={0.18} roughness={0.42} />
-      </RoundedBox>
-      <RoundedBox args={[12, 72, 12]} castShadow position={[0, 44, 0]} radius={2.4} receiveShadow smoothness={4}>
-        <meshPhysicalMaterial clearcoat={0.48} color="#6f858b" metalness={0.26} roughness={0.3} />
-      </RoundedBox>
-      {Array.from({ length: 9 }, (_, bandIndex) => (
-        <mesh key={bandIndex} position={[0, 14 + bandIndex * 7, 0]}>
-          <boxGeometry args={[12.18, 0.32, 12.18]} />
-          <meshBasicMaterial color={bandIndex % 3 === 0 ? '#f0c37e' : '#8bd1d7'} opacity={0.7} toneMapped={false} transparent />
-        </mesh>
-      ))}
-      <mesh position={[0, 83, 0]}>
-        <cylinderGeometry args={[0.3, 0.55, 14, 8]} />
-        <meshBasicMaterial color={crownColor} toneMapped={false} />
-      </mesh>
-      <mesh position={[0, 90.5, 0]}>
-        <sphereGeometry args={[1.05, 12, 8]} />
-        <meshBasicMaterial color="#d5fff5" toneMapped={false} />
-      </mesh>
-
-      <TerracedTower position={[-31, 0, 12]} rotationY={0.08} scale={quality === 'low' ? 0.82 : 1} />
-      <TerracedTower position={[31, 0, -8]} rotationY={-0.12} scale={quality === 'low' ? 0.78 : 0.94} />
+      <DetailedCommandTower quality={quality} />
+      <TerracedTower position={[-43, 0, 13]} rotationY={0.08} scale={quality === 'low' ? 0.72 : 0.88} />
+      <TerracedTower position={[49, 0, -14]} rotationY={-0.12} scale={quality === 'low' ? 0.68 : 0.82} />
       <CulturalCommandCenter />
     </group>
   )
