@@ -1,4 +1,20 @@
-# WeatherOps
+---
+domain: multi-modal
+tags:
+  - low-altitude-weather
+  - digital-twin
+  - weather-decision
+datasets:
+  evaluation:
+  test:
+  train:
+models:
+license: Apache License 2.0
+---
+
+# 天隙 SkyWindow
+
+> 工程代号：WeatherOps
 
 WeatherOps 定位为 **城市低空数字孪生决策平台**。平台把任务约束、逐时气象风险、连续作业窗口、三维场景和可追溯证据组织在同一工作台中，面向低空巡检、复检和应急巡查的计划辅助。
 
