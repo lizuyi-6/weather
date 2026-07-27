@@ -1,0 +1,13 @@
+.git
+.github
+.agents
+.cursor
+.env
+.env.*
+node_modules
+dist
+playwright-report
+test-results
+.playwright-cli
+*.log
+*.local
