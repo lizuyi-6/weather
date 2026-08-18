@@ -299,6 +299,7 @@ export function createTianjiForecastHandler({
       if (cachedResponse && cachedResponse.expiresAt > currentTimestamp) {
         writeJsonResponse(response, 200, {
           ...cachedResponse.payload,
+          serverTime: new Date(currentTimestamp).toISOString(),
           cache: 'hit',
         })
         return
@@ -325,6 +326,7 @@ export function createTianjiForecastHandler({
         })
         writeJsonResponse(response, 200, {
           ...payload,
+          serverTime: new Date().toISOString(),
           cache: existingRequest ? 'coalesced' : 'miss',
         })
       } finally {

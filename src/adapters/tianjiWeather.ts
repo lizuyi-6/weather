@@ -21,6 +21,7 @@ interface TianjiProxyResponse {
   provider?: unknown
   requestedAt?: unknown
   issuedAt?: unknown
+  serverTime?: unknown
   coordinates?: {
     longitude?: unknown
     latitude?: unknown
@@ -32,7 +33,9 @@ interface TianjiProxyResponse {
 }
 
 const WIND_LAYER_HEIGHTS = [10, 30, 50, 70, 100, 150] as const
-const FORECAST_FRESHNESS_LIMIT_MILLISECONDS = 18 * 60 * 60 * 1_000
+// 供应商每日两次滚动起报（间隔约 12 小时）。阈值须容忍一次缺报/延迟，
+// 否则上游晚于 6 小时更新时所有用户都会被误判为“数据已过期”。
+const FORECAST_FRESHNESS_LIMIT_MILLISECONDS = 26 * 60 * 60 * 1_000
 const EXPECTED_RESOLUTION_MINUTES = 15
 
 function readFiniteNumber(value: unknown): number | null {
@@ -166,8 +169,15 @@ function parseTianjiProxyResponse(
   }
 
   const issuedAtMilliseconds = Date.parse(issuedAt)
-  const currentTimestamp = Date.now()
-  const sourceIsFresh = currentTimestamp - issuedAtMilliseconds
+  // 优先以代理服务器时钟判断数据年龄，避免用户设备时钟不准造成误杀；
+  // 仅在代理未提供 serverTime 时回退到浏览器本地时钟。
+  const serverTimeMilliseconds = typeof responsePayload.serverTime === 'string'
+    ? Date.parse(responsePayload.serverTime)
+    : Number.NaN
+  const referenceTimestamp = Number.isFinite(serverTimeMilliseconds)
+    ? serverTimeMilliseconds
+    : Date.now()
+  const sourceIsFresh = referenceTimestamp - issuedAtMilliseconds
     <= FORECAST_FRESHNESS_LIMIT_MILLISECONDS
   const coverageEndMilliseconds = Date.parse(finalWeatherPoint.timestamp)
     + EXPECTED_RESOLUTION_MINUTES * 60 * 1_000

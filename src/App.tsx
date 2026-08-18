@@ -438,7 +438,10 @@ function App() {
       }
 
       if (forecastDataset.source.freshness !== 'valid') {
-        throw new Error('气象数据已过期或不可用，系统不会生成执行建议。')
+        throw new Error(
+          `气象数据已过期或不可用（起报时间 ${formatDateTime(forecastDataset.source.issuedAt)}），`
+            + '系统不会生成执行建议。请稍后重试，等待供应商下一次滚动更新。',
+        )
       }
 
       const latestRiskPoints = evaluateRiskPoints(

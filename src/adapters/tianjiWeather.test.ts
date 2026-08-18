@@ -101,6 +101,46 @@ describe('Tianji weather response normalization', () => {
     expect(forecastDataset.source.note).toContain('能见度')
   })
 
+  it('tolerates one missed twice-daily upstream run before reporting stale data', () => {
+    const proxyPayload = createProxyPayload()
+    proxyPayload.issuedAt = new Date(Date.now() - 20 * 3_600_000).toISOString()
+
+    const forecastDataset = tianjiWeatherTestExports.parseTianjiProxyResponse(
+      proxyPayload,
+      '雄安新区光伏园区',
+    )
+
+    expect(forecastDataset.source.freshness).toBe('valid')
+  })
+
+  it('marks data stale when the upstream run is older than the freshness limit', () => {
+    const proxyPayload = createProxyPayload()
+    proxyPayload.issuedAt = new Date(Date.now() - 30 * 3_600_000).toISOString()
+
+    const forecastDataset = tianjiWeatherTestExports.parseTianjiProxyResponse(
+      proxyPayload,
+      '雄安新区光伏园区',
+    )
+
+    expect(forecastDataset.source.freshness).toBe('stale')
+  })
+
+  it('judges data age against the proxy server clock instead of the device clock', () => {
+    const proxyPayload = createProxyPayload()
+    proxyPayload.issuedAt = new Date(Date.now() - 20 * 3_600_000).toISOString()
+    // 模拟用户设备时钟快了一天：没有 serverTime 时会被误判为过期。
+    ;(proxyPayload as Record<string, unknown>).serverTime = new Date(
+      Date.parse(proxyPayload.issuedAt) + 2 * 3_600_000,
+    ).toISOString()
+
+    const forecastDataset = tianjiWeatherTestExports.parseTianjiProxyResponse(
+      proxyPayload,
+      '雄安新区光伏园区',
+    )
+
+    expect(forecastDataset.source.freshness).toBe('valid')
+  })
+
   it('derives thunderstorm status from a strong modeled radar echo', () => {
     const proxyPayload = createProxyPayload()
     proxyPayload.records[0]!.max_reflectivity = 46

@@ -105,4 +105,34 @@ describe('Tianji server proxy', () => {
     expect(serializedResponses).not.toContain('aviation-test')
     expect(serializedResponses).not.toContain('wind-test')
   })
+
+  it('stamps every response with the proxy server time, including cache hits', async () => {
+    const fetchImplementation = vi.fn((requestUrl: string | URL | Request) => (
+      Promise.resolve(createUpstreamResponse(String(requestUrl)))
+    ))
+    const handler = createTianjiForecastHandler({
+      environment: {
+        TJWEATHER_API_KEY: 'server-only-test-key',
+        TJWEATHER_AVIATION_SUBSCRIPTION_ID: 'aviation-test',
+        TJWEATHER_WIND_SUBSCRIPTION_ID: 'wind-test',
+        TJWEATHER_CACHE_TTL_SECONDS: '600',
+      },
+      fetchImplementation: fetchImplementation as typeof fetch,
+    })
+    const firstCapturedResponse = createCapturedResponse()
+    const secondCapturedResponse = createCapturedResponse()
+
+    await handler(createRequest() as never, firstCapturedResponse.response as never)
+    await handler(createRequest() as never, secondCapturedResponse.response as never)
+
+    const firstPayload = firstCapturedResponse.getPayload()
+    const secondPayload = secondCapturedResponse.getPayload()
+
+    expect(firstPayload.cache).toBe('miss')
+    expect(secondPayload.cache).toBe('hit')
+    for (const payload of [firstPayload, secondPayload]) {
+      expect(typeof payload.serverTime).toBe('string')
+      expect(Number.isFinite(Date.parse(payload.serverTime as string))).toBe(true)
+    }
+  })
 })
